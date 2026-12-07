@@ -57,7 +57,8 @@ Die App ist nicht im App Store. Installation aus dem Quellcode:
 
 ```bash
 cd /pfad/zu/nextcloud/apps
-git clone https://github.com/<organisation>/vereinsaufnahme.git
+# Der Ordner muss wie die App-ID heißen: vereinsaufnahme
+git clone https://github.com/alve89/nc_vereinsaufnahme.git vereinsaufnahme
 cd ..
 php occ app:enable vereinsaufnahme
 ```
