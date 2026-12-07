@@ -1,0 +1,10 @@
+<FilesMatch "^(composer\.(json|lock|phar)|phpunit\.xml(\.dist)?|auth\.json|\.env.*|\.gitignore|zensical\.toml|.+\.md)$">
+    Require all denied
+</FilesMatch>
+
+# Protect Git metadata and development directories. Deliberately without
+# mod_rewrite: a RewriteEngine here would switch off Nextcloud's own
+# rewrite rules for the whole app and break URLs without /index.php/.
+<If "%{REQUEST_URI} =~ m#/(\.git|vendor|tests|docs|site|\.phpunit\.cache)(/|$)#i">
+    Require all denied
+</If>

@@ -1,0 +1,316 @@
+.va-management {
+    padding: 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.va-management h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.va-management h2 {
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+.va-test-mode {
+    margin: 24px 0;
+    padding: 16px;
+    border: 1px solid var(--color-warning, #e6a700);
+    border-radius: var(--border-radius-large, 12px);
+    background: var(--color-background-hover);
+}
+
+.va-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.va-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.va-table th,
+.va-table td {
+    padding: 14px 12px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.va-table th {
+    font-weight: 600;
+    background: var(--color-background-dark);
+}
+
+.va-table tbody tr:hover {
+    background: var(--color-background-hover);
+}
+
+/* The whole row opens the application. */
+.va-table tbody tr.va-row {
+    position: relative;
+    cursor: pointer;
+}
+
+.va-row-link {
+    color: inherit;
+    font-weight: 600;
+}
+
+.va-row-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.va-row-link:focus-visible {
+    outline: none;
+}
+
+.va-row-link:focus-visible::after {
+    outline: 2px solid var(--color-primary-element, #0082c9);
+    outline-offset: -2px;
+}
+
+/* Delete form and stop hint stay usable above the row link. */
+.va-delete-form,
+.va-stopped-badge {
+    position: relative;
+    z-index: 1;
+    cursor: auto;
+}
+
+.va-delete-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 160px;
+}
+
+.va-delete-form label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.va-delete-button {
+    color: var(--color-error-text, #c62828) !important;
+}
+
+@media (max-width: 700px) {
+    .va-management {
+        padding: 16px;
+    }
+}
+
+/* Antragsdetailansicht */
+
+.va-detail {
+    padding: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.va-detail h1 {
+    margin: 24px 0;
+    font-size: 26px;
+}
+
+.va-panel {
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large, 12px);
+    padding: 24px;
+    margin: 20px 0;
+    background: var(--color-main-background);
+}
+
+.va-panel h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.va-fields {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 2fr;
+    gap: 12px 24px;
+}
+
+.va-fields dt {
+    color: var(--color-text-maxcontrast);
+}
+
+.va-fields dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.va-positive {
+    color: var(--color-success-text, var(--color-success));
+}
+
+.va-negative {
+    color: var(--color-error-text, var(--color-error));
+}
+
+.va-vote-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.va-vote-summary > div {
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--color-background-hover);
+    text-align: center;
+}
+
+.va-vote-summary strong {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.va-vote-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.va-vote-table th,
+.va-vote-table td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+}
+
+.va-confirm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.va-vote-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.va-vote-actions button {
+    padding: 12px 24px;
+    font-weight: 600;
+}
+
+.va-approve-button {
+    color: var(--color-success-text, var(--color-success)) !important;
+    border: 1px solid var(--color-success) !important;
+}
+
+.va-reject-button {
+    color: var(--color-error-text, var(--color-error)) !important;
+    border: 1px solid var(--color-error) !important;
+}
+
+.va-test-banner {
+    padding: 12px 16px;
+    margin: 16px 0;
+    border: 1px solid var(--color-warning);
+    border-radius: 8px;
+}
+
+@media (max-width: 650px) {
+    .va-detail {
+        padding: 16px;
+    }
+
+    .va-panel {
+        padding: 16px;
+        overflow-x: auto;
+    }
+
+    .va-fields {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .va-fields dd {
+        margin-bottom: 12px;
+    }
+
+    .va-vote-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .va-vote-actions button {
+        width: 100%;
+    }
+}
+
+.va-stopped {
+    border: 1px solid var(--color-error, #d91f26);
+    border-radius: var(--border-radius-large, 12px);
+    padding: 16px;
+}
+
+.va-stopped h2 {
+    margin-top: 0;
+    color: var(--color-error-text, #c9171f);
+}
+
+.va-reset-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* Checkbox and its text on one line, the text wraps beside the box. */
+.va-reset-form label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.va-reset-form input[type="checkbox"] {
+    flex: none;
+    margin: 0;
+}
+
+.va-stopped-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: var(--border-radius-pill, 16px);
+    background: var(--color-error, #d91f26);
+    color: var(--color-primary-element-text, #fff);
+    font-size: 0.9em;
+}
+
+/* Application submitted in test mode. */
+/* Same look as the "Entwurf" tag in vereinsbuchhaltung (vbh-pill--warning). */
+.va-test-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: 6px;
+    padding: 0 calc(var(--default-grid-baseline, 4px) * 2);
+    border-radius: var(--border-radius-pill, 999px);
+    background-color: var(--color-warning, #a37200);
+    color: var(--color-warning-text, #fff);
+    box-shadow: inset 0 0 0 1px var(--color-element-warning, #a37200);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+    vertical-align: middle;
+}

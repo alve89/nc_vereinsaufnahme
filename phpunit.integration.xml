@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Integration tests: staging instance test.cloud.dlhg.org only.
+    VA_INTEGRATION=1 vendor/bin/phpunit -c phpunit.integration.xml
+-->
+<phpunit failOnPhpunitNotice="true"
+    bootstrap="tests/Integration/bootstrap.php"
+    colors="true"
+    cacheDirectory=".phpunit.cache"
+    failOnWarning="true"
+    failOnRisky="true"
+    executionOrder="defects"
+>
+    <testsuites>
+        <testsuite name="Integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

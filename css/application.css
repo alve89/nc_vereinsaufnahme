@@ -1,0 +1,302 @@
+.application-container {
+    color-scheme: light dark;
+
+    --form-primary: var(--color-primary-element, #263b50);
+    --form-primary-hover: var(--color-primary-element-hover, #192b3d);
+    --form-primary-text: var(--color-primary-element-text, #ffffff);
+    --form-primary-light: var(--color-primary-element-light, #f1f5f9);
+
+    --form-background: var(--color-background-hover, #f4f5f7);
+    --form-surface: var(--color-main-background, #ffffff);
+    --form-text: var(--color-main-text, #242424);
+    --form-muted: var(--color-text-maxcontrast, #666666);
+    --form-border: var(--color-border-dark, #d5d9de);
+
+    --form-radius: var(--border-radius-element, 8px);
+}
+
+body {
+    color-scheme: light dark;
+    background: #f4f5f7 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #121212 !important;
+    }
+
+    .application-container {
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.application-container {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 36px;
+    background: var(--form-surface);
+    color: var(--form-text);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.application-container * {
+    box-sizing: border-box;
+}
+
+.application-header {
+    margin-bottom: 32px;
+}
+
+.application-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--form-primary);
+    margin: 0 0 10px;
+}
+
+.application-header p {
+    color: var(--form-muted);
+}
+
+.application-container fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 32px;
+    min-width: 0;
+}
+
+.application-container legend {
+    width: 100%;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--form-primary);
+    border-bottom: 1px solid var(--form-border);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-weight: 500;
+}
+
+.application-container .form-field input,
+.application-container .form-field select,
+.application-container .form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    margin: 0;
+    border: 1px solid var(--form-border);
+    border-radius: var(--form-radius);
+    background: var(--form-surface);
+    color: var(--form-text);
+    font: inherit;
+}
+
+.application-container .form-field input:focus,
+.application-container .form-field select:focus,
+.application-container .form-field textarea:focus {
+    border-color: var(--form-primary);
+    outline: 2px solid var(--form-primary);
+    outline-offset: 1px;
+}
+
+.application-container textarea {
+    resize: vertical;
+}
+
+.membership-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--form-border);
+    border-radius: var(--form-radius);
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.membership-option:has(input:checked) {
+    border-color: var(--form-primary);
+    background: var(--form-primary-light);
+}
+
+.membership-option strong,
+.membership-option small {
+    display: block;
+}
+
+.membership-option small {
+    color: var(--form-muted);
+    margin-top: 4px;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+    cursor: pointer;
+}
+
+.application-container input[type="checkbox"],
+.application-container input[type="radio"] {
+    appearance: auto;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin: 4px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--form-primary);
+}
+
+.application-footer {
+    border-top: 1px solid var(--form-border);
+    padding-top: 20px;
+}
+
+.application-footer p,
+.application-footer small {
+    color: var(--form-muted);
+}
+
+.application-footer button {
+    display: block;
+    width: 100%;
+    margin: 20px 0 10px;
+    padding: 14px;
+    border: 0;
+    border-radius: var(--form-radius);
+    background: var(--form-primary);
+    color: var(--form-primary-text);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.application-footer button:hover:not(:disabled) {
+    background: var(--form-primary-hover);
+}
+
+.application-footer button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .application-container {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .application-header h1 {
+        font-size: 25px;
+    }
+}
+
+/* E-Mail-Bestätigungsseite */
+
+.verification-container {
+    max-width: 560px;
+    margin-top: 80px;
+    text-align: center;
+}
+
+.verification-container .application-header {
+    margin-bottom: 24px;
+}
+
+.verification-container .application-footer {
+    margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+    .verification-container {
+        margin-top: 20px;
+    }
+}
+
+.verification-success-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: var(--form-primary-light, #e9ecf3);
+    color: var(--form-primary, #2b438c);
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Spam protection */
+
+.application-honeypot {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Länderauswahl */
+
+.application-container .form-field select {
+    appearance: auto;
+    cursor: pointer;
+}
+
+.application-container .form-field select option {
+    background: var(--form-surface);
+    color: var(--form-text);
+}
+
+.form-error {
+    padding: 12px 16px;
+    border: 1px solid var(--color-error, #d91f26);
+    border-radius: var(--border-radius-large, 12px);
+    color: var(--color-error-text, #c9171f);
+}
+
+.application-footer a.button {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: var(--border-radius-pill, 20px);
+    background: var(--color-primary-element, #00679e);
+    color: var(--color-primary-element-text, #fff);
+    text-decoration: none;
+}
+
+/* Test mode notice in the form. */
+.application-container .application-test {
+    border-color: var(--color-warning, #e6a700);
+}

@@ -1,0 +1,183 @@
+#va-admin-settings {
+    max-width: 850px;
+}
+
+#va-admin-settings h3 {
+    margin-top: 24px;
+}
+
+#va-admin-settings .va-default-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 20px 0;
+}
+
+#va-admin-settings .va-allowed-groups {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 20px 0;
+}
+
+#va-admin-settings select {
+    width: 100%;
+    max-width: 360px;
+}
+
+#va-admin-settings select[multiple] {
+    height: auto;
+    padding: 4px;
+}
+
+#va-admin-settings option:disabled {
+    color: var(--color-text-maxcontrast);
+}
+
+#va-admin-settings .va-warning {
+    color: var(--color-warning-text, var(--color-error-text));
+}
+
+#va-admin-settings .va-mapping {
+    padding: 18px 0;
+    border-top: 1px solid var(--color-border);
+}
+
+#va-admin-settings .va-mapping h4 {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#va-admin-settings .va-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+#va-admin-settings select:disabled {
+    opacity: 0.5;
+}
+
+#va-admin-settings .va-inactive {
+    color: var(--color-text-maxcontrast);
+    font-weight: normal;
+}
+
+#va-admin-settings #va-save-settings {
+    margin-top: 20px;
+}
+
+#va-settings-message {
+    margin-left: 12px;
+}
+
+#va-settings-message[data-state="success"] {
+    color: var(--color-success-text);
+}
+
+#va-settings-message[data-state="error"] {
+    color: var(--color-error-text);
+}
+
+.va-settings-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0 32px;
+}
+
+.va-settings-block select[multiple] {
+    margin-top: 0;
+}
+
+.va-settings-block select:disabled {
+    opacity: 0.5;
+}
+
+/* Checkbox with its text and an optional explanation below. */
+.va-switch {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+/* Fixed size instead of the core input sizes, centred on the first
+   line of text (20px line, 16px box). */
+.va-settings-block .va-switch input[type="checkbox"] {
+    appearance: auto;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 2px 0 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.va-switch > span {
+    line-height: 20px;
+}
+
+.va-settings-block .va-switch input[type="checkbox"]:disabled {
+    cursor: default;
+}
+
+.va-switch small {
+    display: block;
+    color: var(--color-text-maxcontrast);
+}
+
+.va-switch input:disabled + span {
+    opacity: 0.6;
+}
+
+.va-status {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.va-status li {
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    border-left: 4px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.va-status .va-ok {
+    border-left-color: var(--color-success);
+}
+
+.va-status .va-problem {
+    border-left-color: var(--color-warning);
+    background: var(--color-background-hover);
+}
+
+.va-message[data-state="success"] {
+    color: var(--color-success-text);
+}
+
+.va-message[data-state="error"] {
+    color: var(--color-error-text);
+}
+
+/* Group selection with select2 (Nextcloud core), as in other apps. */
+#va-admin-settings .select2-container {
+    width: 100%;
+    max-width: 480px;
+}
+
+#va-admin-settings .select2-container.select2-container-disabled {
+    opacity: 0.5;
+}
+
+.va-danger-button:not(:disabled) {
+    color: var(--color-error-text, #c62828) !important;
+    border-color: var(--color-error, #d91f26) !important;
+}

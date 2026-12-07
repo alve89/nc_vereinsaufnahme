@@ -1,0 +1,45 @@
+# Composer dependencies
+/vendor/
+/composer.phar
+
+# PHPUnit
+/.phpunit.cache/
+/.phpunit.result.cache
+/phpunit.xml
+/coverage/
+/test-results/
+
+# Backups
+*.bak
+*.bak.*
+*.backup
+*.backup.*
+*.old
+*.orig
+*.save
+*~
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*.log
+/tmp/
+
+# IDE and editor settings
+/.idea/
+/.vscode/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+/auth.json
+
+# Documentation build output
+/site/

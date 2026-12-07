@@ -1,0 +1,41 @@
+# Technical documentation of the app, built with Zensical:
+#   zensical build   (output: site/, not committed)
+[project]
+site_name = "Vereinsaufnahme – technische Doku"
+site_description = "Ablauf, Aufnahme, Konfiguration und Betrieb der Nextcloud-App vereinsaufnahme"
+docs_dir = "docs"
+site_dir = "site"
+use_directory_urls = true
+# Mermaid is served locally (copied in by the build script) instead of
+# being loaded from unpkg.com.
+extra_javascript = ["javascripts/mermaid.min.js"]
+
+nav = [
+  { "Übersicht" = "index.md" },
+  { "Ablauf" = "ablauf.md" },
+  { "Aufnahme" = "aufnahme.md" },
+  { "Rollen und Rechte" = "rollen.md" },
+  { "Konfiguration" = "konfiguration.md" },
+  { "Integration" = "integration.md" },
+  { "Datenmodell" = "datenmodell.md" },
+  { "Betrieb" = "betrieb.md" },
+  { "Tests" = "tests.md" },
+]
+
+[project.theme]
+language = "de"
+# No Google Fonts: system fonts only, nothing loaded from third parties.
+font = false
+features = ["navigation.sections", "content.code.copy", "search.highlight"]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "blue grey"
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
